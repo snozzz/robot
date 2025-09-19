@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="person_stand_1">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry>
+          <box><size>0.8 0.1 0.5</size></box> </geometry>
+        <material>
+          <script>
+            <uri>model://person_stand_1/materials/scripts</uri>
+            <uri>model://person_stand_1/materials/textures</uri>
+            <name>Person/Image1</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

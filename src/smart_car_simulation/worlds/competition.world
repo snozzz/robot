@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="default">
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <model name="ground_plane_with_map">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane><normal>0 0 1</normal><size>20 20</size></plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane><normal>0 0 1</normal><size>10 10</size></plane> </geometry>
+          <material>
+            <script>
+              <uri>file://PATH_TO_YOUR_PACKAGE/models/materials/scripts/map.material</uri>
+              <name>Map/Image</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_north"><static>true</static><pose>0 5 0.25 0 0 0</pose><link name="link"><visual name="v"><geometry><box><size>10 0.1 0.5</size></box></geometry></visual><collision name="c"><geometry><box><size>10 0.1 0.5</size></box></geometry></collision></link></model>
+    <model name="wall_south"><static>true</static><pose>0 -5 0.25 0 0 0</pose><link name="link"><visual name="v"><geometry><box><size>10 0.1 0.5</size></box></geometry></visual><collision name="c"><geometry><box><size>10 0.1 0.5</size></box></geometry></collision></link></model>
+    <model name="wall_east"><static>true</static><pose>5 0 0.25 0 0 0</pose><link name="link"><visual name="v"><geometry><box><size>0.1 10 0.5</size></box></geometry></visual><collision name="c"><geometry><box><size>0.1 10 0.5</size></box></geometry></collision></link></model>
+    <model name="wall_west"><static>true</static><pose>-5 0 0.25 0 0 0</pose><link name="link"><visual name="v"><geometry><box><size>0.1 10 0.5</size></box></geometry></visual><collision name="c"><geometry><box><size>0.1 10 0.5</size></box></geometry></collision></link></model>
+
+    <include>
+      <uri>model://person_stand_1</uri>
+      <pose>-2.5 2.5 0.25 0 0 -1.57</pose> </include>
+    <include>
+      <uri>model://person_stand_2</uri>
+      <pose>-2.5 -2.0 0.25 0 0 1.57</pose> </include>
+    <include>
+      <uri>model://license_plate_stand</uri>
+      <pose>4.0 -3.0 0.25 0 0 3.14</pose> </include>
+  </world>
+</sdf>
